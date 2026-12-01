@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option go_package="github.com/techfab-iot/go-proto/projects";
+package projects;
+
+// Hardware model index, shared by all products. It identifies the board, not
+// the firmware running on it. The value is burned into the eFuse BLOCK3 of each
+// unit (bytes 17-18, uint16, big-endian) and cannot be changed afterwards, so a
+// published number is never changed, reused or given to another product. Values
+// must not exceed 65535; firmware rejects larger ones. Zero is invalid in eFuse.
+enum Model {
+    MODEL_UNSPECIFIED = 0;
+    MODEL_AURORA_C1 = 1;         // projects/concentradora
+    MODEL_AURORA_A1 = 2;         // projects/fotocelula
+    MODEL_WEATHER_STATION = 3;   // no project proto yet
+    MODEL_MESHLINK_GATEWAY = 4;  // no project proto yet
+}
